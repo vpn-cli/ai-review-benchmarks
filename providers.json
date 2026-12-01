@@ -14,9 +14,9 @@
     "bot_logins": [
       "coderabbitai[bot]"
     ],
-    "status": "run-open",
+    "status": "quota-stop",
     "install": "GitHub App, free trial",
-    "notes": "Seen active on mozarkai/optics-framework PRs."
+    "notes": "Free plan (trial long expired): summaries + walkthroughs only; line-by-line review needs Essentials. Case 01 summary still surfaced the defect mechanism (scored partial). PRs 2-11 quota-stopped: 'Review limit reached - subscription is cancelled'. Manual '@coderabbitai review' trigger needed per PR."
   },
   "copilot": {
     "repo": "arb-run-copilot",
@@ -25,9 +25,9 @@
       "github-copilot[bot]",
       "Copilot"
     ],
-    "status": "run-open",
+    "status": "blocked-plan",
     "install": "Copilot code review on the account (free tier limits)",
-    "notes": "Request reviews from Copilot on each PR."
+    "notes": "Copilot Free on the account; AI reviews are listed under the paid upgrade. Reviewer request via API silently no-ops. Revisit if he upgrades; run repo and PRs are ready."
   },
   "greptile": {
     "repo": "arb-run-greptile",

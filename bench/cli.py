@@ -106,10 +106,13 @@ def collect(args):
         (raw_dir / "events.json").write_text(json.dumps(events, indent=2) + "\n")
         bot_events = sorted((e for e in events if e["user"] in bots and e["body"].strip()),
                             key=lambda e: e["at"] or "")
+        quota = any(("review limit reached" in e["body"].lower() or "rate limited" in e["body"].lower())
+                    for e in bot_events)
         record = {
             "provider": args.provider, "case": key.split(":")[0], "condition": pr["condition"],
             "repo": repo, "pr": number, "collected_at": now(),
-            "event_count": len(events), "outcome": "completed" if bot_events else "no_review_yet",
+                        "event_count": len(events),
+            "outcome": "quota_stop" if quota else ("completed" if bot_events else "no_review_yet"),
             "first_response_at": bot_events[0]["at"] if bot_events else None,
             "raw_path": str(raw_dir.relative_to(ROOT)),
         }

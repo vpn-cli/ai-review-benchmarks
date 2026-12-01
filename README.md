@@ -42,13 +42,16 @@ attempted yet.
 | Provider | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 04+snap | 05+snap | 06+snap |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | proofline | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
-| coderabbit | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
-| copilot | - | - | - | - | - | - | - | - | - | - | - |
+| copilot | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan |
+| coderabbit | partial | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop |
 | greptile | - | - | - | - | - | - | - | - | - | - | - |
 | qodo | - | - | - | - | - | - | - | - | - | - | - |
 
-Denominators so far: 2 providers with PRs open, 8 cases, 11 PRs per provider
-(8 code-only + 3 with-snapshot), 0 completed reviews collected, 0 repeats.
+Denominators so far: 3 providers with PRs open (proofline, coderabbit,
+copilot), 8 cases, 11 PRs per provider (8 code-only + 3 with-snapshot).
+CodeRabbit completed 1 of 11 cells before its free-plan limit stopped the
+rest; Copilot code review needs a paid plan he does not have, so that lane is
+blocked unless he upgrades. 0 repeats so far.
 The generated report with raw counts and scored findings lives in
 [REPORT.md](REPORT.md) once runs complete.
 

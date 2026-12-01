@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "kind": "issue_comment",
+    "user": "vpn-cli",
+    "at": "2026-12-01T15:48:23Z",
+    "body": "@coderabbitai review"
+  },
+  {
+    "kind": "issue_comment",
+    "user": "coderabbitai[bot]",
+    "at": "2026-12-01T15:48:35Z",
+    "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated reply by CodeRabbit -->\n<!-- CodeRabbit review command invocation: v2:b30b52d613110335cff008472075b06782c1632f3c30681c8d24dac3b99a54be -->\n<details>\n<summary>Action performed</summary>\n<dl>\n<dd>\n<br>\n\nReview finished.\n\n> Note: CodeRabbit is an incremental review system and does not re-review already reviewed commits. This command is applicable only when automatic reviews are paused.\n\n</dd>\n</dl>\n</details>"
+  },
+  {
+    "kind": "issue_comment",
+    "user": "coderabbitai[bot]",
+    "at": "2026-12-01T15:48:41Z",
+    "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/vpn-cli/arb-run-coderabbit/pull/1?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change \u2192\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\nThe `history` query now filters pages by `scheduled_at` and orders rows by `scheduled_at DESC, id DESC`. It returns the last included row\u2019s `scheduled_at` as the next cursor.\n\n**Changes: History pagination**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Timestamp cursor and ordering** <br> `reports.py`|The query uses a strict `scheduled_at` cursor and orders rows by `scheduled_at DESC, id DESC`. The next cursor is the last included row\u2019s `scheduled_at`. Rows sharing that timestamp are excluded from the next page.|\n\n**Estimated code review effort:** 2 (Simple) | ~5 minutes\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> \u00b7 Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\n> [!NOTE]\n> <details>\n> <summary><strong>Summarized by CodeRabbit Free</strong></summary>\n> <dl>\n> <dd>\n> <br>\n> \n> Your organization is on the Free plan. CodeRabbit will generate a high-level summary and a walkthrough for each pull request. For a comprehensive line-by-line review, please upgrade your subscription to CodeRabbit Essentials by visiting <https://app.coderabbit.ai/settings/billing>.\n> \n> </dd>\n> </dl>\n> </details>\n\n<!-- tips_end -->\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: defaults\n- **Review profile**: CHILL\n- **Plan**: Free\n- **Run ID**: `9fc9855b-4c14-4b4e-a2e4-98662ea8eb53`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between 9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a and b42257746fa78caad922340082a2a27ed00cdeb8.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 1</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `reports.py`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 1 included review per hour; 0 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->"
+  },
+  {
+    "kind": "issue_comment",
+    "user": "vpn-cli",
+    "at": "2026-12-01T15:49:41Z",
+    "body": "@coderabbitai review"
+  },
+  {
+    "kind": "issue_comment",
+    "user": "coderabbitai[bot]",
+    "at": "2026-12-01T15:49:47Z",
+    "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated reply by CodeRabbit -->\n<!-- CodeRabbit review command invocation: v2:4e328349dbb67d32726e17be68963ececca9df0b47f618a4df436db0b8bdbf43 -->\n<details>\n<summary>Action not completed</summary>\n<dl>\n<dd>\n<br>\n\nAlready reviewed the last commit. Use `@coderabbitai full review` to rerun a review of the entire changeset.\n\n> Note: CodeRabbit is an incremental review system and does not re-review already reviewed commits. This command is applicable only when automatic reviews are paused.\n\n</dd>\n</dl>\n</details>"
+  }
+]
