@@ -25,7 +25,7 @@
       "github-copilot[bot]",
       "Copilot"
     ],
-    "status": "planned",
+    "status": "run-open",
     "install": "Copilot code review on the account (free tier limits)",
     "notes": "Request reviews from Copilot on each PR."
   },
