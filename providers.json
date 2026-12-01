@@ -47,8 +47,9 @@
       "qodo-ai[bot]",
       "CodiumAI-Agent"
     ],
-    "status": "planned",
+    "status": "blocked-plan",
     "install": "GitHub App, free tier",
-    "notes": "Qodo Merge PR reviews."
+    "notes": "Qodo Merge PR reviews.",
+    "status_note": "Qodo free tier covers open source only; run repos must stay private per the user, and the paid plan needs a card. Run repo arb-run-qodo exists with 11 PRs if he later upgrades."
   }
 }
