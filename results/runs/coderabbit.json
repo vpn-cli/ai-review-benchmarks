@@ -1,0 +1,60 @@
+{
+  "repo": "arb-run-coderabbit",
+  "prs": {
+    "01:code-only": {
+      "number": 1,
+      "branch": "case-01",
+      "condition": "code-only"
+    },
+    "02:code-only": {
+      "number": 2,
+      "branch": "case-02",
+      "condition": "code-only"
+    },
+    "03:code-only": {
+      "number": 3,
+      "branch": "case-03",
+      "condition": "code-only"
+    },
+    "04:code-only": {
+      "number": 4,
+      "branch": "case-04",
+      "condition": "code-only"
+    },
+    "04:with-snapshot": {
+      "number": 5,
+      "branch": "case-04-snap",
+      "condition": "with-snapshot"
+    },
+    "05:code-only": {
+      "number": 6,
+      "branch": "case-05",
+      "condition": "code-only"
+    },
+    "05:with-snapshot": {
+      "number": 7,
+      "branch": "case-05-snap",
+      "condition": "with-snapshot"
+    },
+    "06:code-only": {
+      "number": 8,
+      "branch": "case-06",
+      "condition": "code-only"
+    },
+    "06:with-snapshot": {
+      "number": 9,
+      "branch": "case-06-snap",
+      "condition": "with-snapshot"
+    },
+    "07:code-only": {
+      "number": 10,
+      "branch": "case-07",
+      "condition": "code-only"
+    },
+    "08:code-only": {
+      "number": 11,
+      "branch": "case-08",
+      "condition": "code-only"
+    }
+  }
+}
