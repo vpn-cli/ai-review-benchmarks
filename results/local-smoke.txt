@@ -1,0 +1,8 @@
+  "report": "Weekly orders",
+  "delivered_this_run": 1,
+  "receipt_at": 101,
+  "summary": {
+    "delivered": 1,
+    "pending": 0
+  }
+}

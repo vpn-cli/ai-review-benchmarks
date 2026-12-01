@@ -35,9 +35,10 @@
       "greptile-apps[bot]",
       "greptile[bot]"
     ],
-    "status": "planned",
+    "status": "blocked-onboarding",
     "install": "GitHub App, free starter credits",
-    "notes": "Check private-repo coverage and credit cap before the batch."
+    "notes": "Check private-repo coverage and credit cap before the batch.",
+    "status_note": "GitHub App installed on arb-run-greptile (installation 187919956) but app.greptile.com onboarding stalls at org selection; PR reopen probe produced no review."
   },
   "qodo": {
     "repo": "arb-run-qodo",
@@ -46,8 +47,9 @@
       "qodo-ai[bot]",
       "CodiumAI-Agent"
     ],
-    "status": "planned",
+    "status": "blocked-plan",
     "install": "GitHub App, free tier",
-    "notes": "Qodo Merge PR reviews."
+    "notes": "Qodo Merge PR reviews.",
+    "status_note": "Qodo free tier covers open source only; run repos must stay private per the user, and the paid plan needs a card. Run repo arb-run-qodo exists with 11 PRs if he later upgrades."
   }
 }
