@@ -1,31 +1,83 @@
-# AI Review Benchmarks
+# AI review benchmark
 
-**Build a system for comparing AI pull request reviewers, then use it to run as many distinct reviewers as you can on the same changes.** We give you a Python application, eight review cases, and a way to deploy the application to AWS. You own the experiment: how to add a reviewer, what each reviewer sees, how to capture its first response, and how to decide whether a finding is right.
+Which AI pull request reviewers catch real defects, which cry wolf, and which
+know when they are missing deployment context. Built as the application project
+for Proofline's software engineering internship.
 
-At Proofline, a useful review helps an engineer decide what to change before shipping. A reviewer might catch a real bug, warn about a problem the code already handles, or correctly say that it needs deployment information to tell. We want to see whether your benchmark can distinguish those outcomes. This challenge is especially suited to software engineering intern candidates. You can find our internship, founding engineering role, and application instructions on the [Proofline careers page](https://proofline.sh/careers/).
+## What we benchmark
 
-## What we look for
+Eight proposed changes to one small Python app (a report scheduler with a
+SQLite store), taken from the challenge starter. Some changes carry planted
+defects (a pagination cursor that skips rows, an export that drops CSV quoting,
+a batch loop that loses the remainder). Three are only decidable with a
+deployment snapshot. Two are clean, so a quiet review is the right answer.
 
-| What matters | What to show in your submission |
-| --- | --- |
-| **A benchmark another engineer can operate** | Show how to add the next provider, run the same cases, recover from an interrupted run, and trace a score back to the original review. Include the commands you actually used. |
-| **Breadth of real reviews** | Start with two providers to prove the workflow, then add as many distinct reviewers as your free allowances permit. Show a provider-by-case table with completed reviews, quota stops, errors, and unattempted cases. An integration counts toward provider coverage once you have an actual review from it. |
-| **A fair experiment** | Decide what earns credit before reading the output. Pin the code, settings, and deployment context. Explain how you kept answer keys, prior reviews, and other providers’ comments out of each run. Show how you checked one disputed or surprising finding. |
-| **Working knowledge of the systems** | Trace one commit from a GitHub PR through CI, deployment to your AWS account, and a verified invocation. Link the evidence for each step. Explain which facts came from the live deployment and which came from a supplied case snapshot. |
+Each reviewer gets its own private run repository (`arb-run-<provider>`) with
+the same eight branches and PRs, so no reviewer can read another's comments or
+my notes. Cases 04 to 06 also get a second PR whose body includes the supplied
+deployment snapshot; providers are only compared within the same context
+condition.
 
-## Run the experiment
+Providers in the batch: Proofline, CodeRabbit, GitHub Copilot, Greptile, Qodo.
+Coverage depends on what each free tier allows on private PRs; what actually
+ran is in the results table, not what was planned.
 
-1. **Make a private working copy.** Use **Use this template → Create a new repository → Private** and copy the default branch. Build the benchmark in that repository. Run the report service once, then inspect a proposed change and decide how you would establish its effect. [Application guide](docs/report-service.md) · [Eight review cases](cases/README.md)
-2. **Set the protocol and isolate the inputs.** Choose the common batch, review window, and scoring rules before the first run. Keep each provider’s review repository separate from your harness, results, and graders’ notes. If a provider can search old PRs or learn across repositories, record what you could control. If you use some cases to tune the system, reserve fresh cases for evaluation and identify any you already used. [Experiment guide](docs/experiment.md)
-3. **Run CI and deploy the sample.** The starter includes PR checks and a manually triggered GitHub Actions deployment. Deploy a known revision, verify the report it delivered, save the workflow link and receipt, then delete the stack. Use that experience to decide how your benchmark will pin, collect, and replay evidence. [AWS deployment](docs/aws.md) · [GitHub Actions setup](docs/github-aws.md)
-4. **Expand coverage and report the denominators.** Five reviewers completing eight cases gives 40 provider–case observations on eight changes. Rerunning a pair measures variability. Report distinct providers, distinct cases, completed pairs, and repeats separately. Compare providers on their shared cases and show the whole table so readers can see what is missing.
+## Protocol in one paragraph
 
-## Aim for $0 out of pocket
+The full protocol is in [PROTOCOL.md](PROTOCOL.md) and was written before any
+run. Expected verdicts per case were fixed up front from the patches and
+snapshots, before reading any review. Each attempt records provider, case,
+context condition, base and head commits, timestamps, outcome and the raw
+review events, so every score traces back to the original comment. Findings are
+classified as true positive, valid but unanticipated, unsupported, or
+duplicate. One completed provider-case pair is rerun on a fresh PR to measure
+variability.
 
-Eligible new AWS customers get $100 in signup credits and can earn up to $100 more. Select the Free plan if eligible, check your balance and service availability, and tear down the deployment after collecting your receipt. Private GitHub repositories can use their plan’s included Actions allowance. Check the remaining allowance before scheduling a batch. [AWS Free Tier](https://aws.amazon.com/free/) · [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+## Results
 
-Many reviewers offer free reviews, credits, or trials. Greptile lists a free Starter credit allowance, CodeRabbit offers a trial, and Proofline offers hosted review credit. Look for other reviewers too. Verify that the offer covers full reviews on **private** PRs, check expiry and automatic billing, and stop at the free limit. A $0 run is achievable within eligible allowances. Record any limit you hit so the next person can plan their run. [Greptile plans](https://www.greptile.com/pricing) · [CodeRabbit plans](https://www.coderabbit.ai/pricing) · [Proofline plans](https://proofline.sh/pricing/)
+Current state: run repositories and PRs are open for Proofline and CodeRabbit;
+reviews are being collected. This table updates as runs land. `-` means not
+attempted yet.
 
-## Submit your work
+| Provider | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 04+snap | 05+snap | 06+snap |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| proofline | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
+| coderabbit | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
+| copilot | - | - | - | - | - | - | - | - | - | - | - |
+| greptile | - | - | - | - | - | - | - | - | - | - | - |
+| qodo | - | - | - | - | - | - | - | - | - | - | - |
 
-Open a PR in your private working repository with your benchmark code, rerun instructions, coverage table, and a short report. Pick one result and take us from the commit and original review comment to the behavior you verified and the score you assigned. Explain one limitation that could change your conclusion. Give the hiring team read access to the PR and its evidence, and share the link through the application route for your role. [Proofline careers](https://proofline.sh/careers/)
+Denominators so far: 2 providers with PRs open, 8 cases, 11 PRs per provider
+(8 code-only + 3 with-snapshot), 0 completed reviews collected, 0 repeats.
+The generated report with raw counts and scored findings lives in
+[REPORT.md](REPORT.md) once runs complete.
+
+## Operate it
+
+State is plain JSON and JSONL under `results/`, so any step can be rerun and
+an interrupted run resumes from its state files.
+
+```sh
+export GH_TOKEN=<fine-grained PAT>   # never committed
+
+# add a provider: edit providers.json, then
+python3 -m bench.cli init-run <provider>   # create repo, push branches, open PRs
+python3 -m bench.cli collect <provider>    # capture first bot response per PR
+python3 -m bench.cli status                # provider x case outcome table
+python3 -m bench.cli score <provider> 03 code-only caught --notes "..."
+python3 -m bench.cli report                # regenerate REPORT.md
+```
+
+## Honest limits
+
+- No AWS deploy yet. The starter's deploy path needs an AWS account and none
+  is available for this project. `aws/deploy.py package` and `smoke` run
+  locally (receipt id `local-smoke`) and the PR-checks workflow runs without
+  AWS credentials, but the live deployment receipt the rubric asks for is
+  still missing. This is called out rather than papered over.
+- Eight related changes in one small app say little about reviewer quality
+  elsewhere. Rates come with raw counts for that reason.
+- The challenge ships no answer keys; expected verdicts are mine, written
+  before the runs. Disputed calls are marked in the scoring notes.
+- Free tiers bound breadth. Quota stops and errors are recorded as cells in
+  the table, not hidden.
