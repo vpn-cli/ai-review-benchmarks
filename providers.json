@@ -35,7 +35,7 @@
       "greptile-apps[bot]",
       "greptile[bot]"
     ],
-    "status": "planned",
+    "status": "run-open",
     "install": "GitHub App, free starter credits",
     "notes": "Check private-repo coverage and credit cap before the batch."
   },
