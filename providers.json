@@ -35,9 +35,10 @@
       "greptile-apps[bot]",
       "greptile[bot]"
     ],
-    "status": "run-open",
+    "status": "blocked-onboarding",
     "install": "GitHub App, free starter credits",
-    "notes": "Check private-repo coverage and credit cap before the batch."
+    "notes": "Check private-repo coverage and credit cap before the batch.",
+    "status_note": "GitHub App installed on arb-run-greptile (installation 187919956) but app.greptile.com onboarding stalls at org selection; PR reopen probe produced no review."
   },
   "qodo": {
     "repo": "arb-run-qodo",
