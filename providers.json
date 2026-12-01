@@ -1,0 +1,37 @@
+{
+  "proofline": {
+    "repo": "arb-run-proofline",
+    "bot_logins": ["proofline[bot]", "proofline-ai[bot]"],
+    "status": "planned",
+    "install": "GitHub App on the vpn-cli-bench org (posting requires an org)",
+    "notes": "Required by the application itself; free signup credit."
+  },
+  "coderabbit": {
+    "repo": "arb-run-coderabbit",
+    "bot_logins": ["coderabbitai[bot]"],
+    "status": "planned",
+    "install": "GitHub App, free trial",
+    "notes": "Seen active on mozarkai/optics-framework PRs."
+  },
+  "copilot": {
+    "repo": "arb-run-copilot",
+    "bot_logins": ["copilot[bot]", "github-copilot[bot]", "Copilot"],
+    "status": "planned",
+    "install": "Copilot code review on the account (free tier limits)",
+    "notes": "Request reviews from Copilot on each PR."
+  },
+  "greptile": {
+    "repo": "arb-run-greptile",
+    "bot_logins": ["greptile-apps[bot]", "greptile[bot]"],
+    "status": "planned",
+    "install": "GitHub App, free starter credits",
+    "notes": "Check private-repo coverage and credit cap before the batch."
+  },
+  "qodo": {
+    "repo": "arb-run-qodo",
+    "bot_logins": ["qodo-merge-pro[bot]", "qodo-ai[bot]", "CodiumAI-Agent"],
+    "status": "planned",
+    "install": "GitHub App, free tier",
+    "notes": "Qodo Merge PR reviews."
+  }
+}
