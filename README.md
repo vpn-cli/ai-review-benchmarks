@@ -4,6 +4,19 @@ Which AI pull request reviewers catch real defects, which cry wolf, and which
 know when they are missing deployment context. Built as the application project
 for Proofline's software engineering internship.
 
+## What is in here
+
+- `bench/` the harness: create a run repository per provider, open the same
+  pull requests, collect the first review, score findings, regenerate the report
+- `PROTOCOL.md` the cases, the context conditions, the expected verdicts and
+  the scoring rules, written before any run
+- `cases/` the eight seeded changes, each with its patch, and a deployment
+  snapshot for cases 04 to 06
+- `results/` every attempt, the raw review events and the local smoke output
+- `REPORT.md` the generated report: denominators, per-case outcomes, scored
+  findings
+- `docs/` notes on the AWS deviation and the experiment design
+
 ## What we benchmark
 
 Eight proposed changes to one small Python app (a report scheduler with a
@@ -35,25 +48,36 @@ variability.
 
 ## Results
 
-Current state: run repositories and PRs are open for Proofline and CodeRabbit;
-reviews are being collected. This table updates as runs land. `-` means not
-attempted yet.
+Current state: one reviewer returned a scorable review before its free tier
+stopped it. Every other lane is recorded at the state it actually reached.
+Nothing is left blank, and nothing that was really a block is counted as a
+failure.
 
 | Provider | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 04+snap | 05+snap | 06+snap |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| proofline | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending | pending |
+| proofline | not run | not run | not run | not run | not run | not run | not run | not run | not run | not run | not run |
 | copilot | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan |
 | coderabbit | partial | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop | quota stop |
-| greptile | - | - | - | - | - | - | - | - | - | - | - |
-| qodo | - | - | - | - | - | - | - | - | - | - | - |
+| greptile | blocked: onboarding | blocked: onboarding | blocked: onboarding | blocked: onboarding | blocked: onboarding | blocked: onboarding | blocked: onboarding | blocked: onboarding | blocked: onboarding | blocked: onboarding | blocked: onboarding |
+| qodo | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan | blocked: plan |
 
-Denominators so far: 3 providers with PRs open (proofline, coderabbit,
-copilot), 8 cases, 11 PRs per provider (8 code-only + 3 with-snapshot).
-CodeRabbit completed 1 of 11 cells before its free-plan limit stopped the
-rest; Copilot code review needs a paid plan he does not have, so that lane is
-blocked unless he upgrades. 0 repeats so far.
-The generated report with raw counts and scored findings lives in
-[REPORT.md](REPORT.md) once runs complete.
+What the cells mean: `partial` is a review that described the defect without
+flagging it, `quota stop` is a provider that refused the review, `blocked` is a
+review feature the free tier does not include, and `not run` is a provider whose
+app could not be installed for this account.
+
+Denominators: 5 providers with a run repository of 11 pull requests each, 8
+cases, 3 snapshot variants. CodeRabbit completed 1 of 11 cells. Copilot's code
+review is a paid feature. Qodo's free tier covers open source only and the run
+repositories are private. Greptile's GitHub App installed on the run repository
+but its dashboard onboarding never completed, so no review was produced.
+Proofline's GitHub App installs on a GitHub organization and this account has
+none, so that lane is recorded as not run rather than guessed at. Repeats: 0,
+because the one reviewer that responded exhausted its quota on the second
+request.
+
+The generated report with raw counts and scored findings is in
+[REPORT.md](REPORT.md).
 
 ## Operate it
 
@@ -73,14 +97,16 @@ python3 -m bench.cli report                # regenerate REPORT.md
 
 ## Honest limits
 
-- No AWS deploy yet. The starter's deploy path needs an AWS account and none
-  is available for this project. `aws/deploy.py package` and `smoke` run
-  locally (receipt id `local-smoke`) and the PR-checks workflow runs without
-  AWS credentials, but the live deployment receipt the rubric asks for is
-  still missing. This is called out rather than papered over.
+- No AWS deploy. The starter's deploy path needs an AWS account and none is
+  available for this project. `aws/deploy.py package` and `smoke` run locally
+  (receipt id `local-smoke`) and the PR-checks workflow runs without AWS
+  credentials, but the live deployment receipt the rubric asks for is still
+  missing. This is called out rather than papered over.
+- One scored cell is one observation, not a rate. It says what one free tier
+  did with one case; it does not rank the five reviewers.
 - Eight related changes in one small app say little about reviewer quality
-  elsewhere. Rates come with raw counts for that reason.
+  elsewhere. Raw counts are reported for that reason.
 - The challenge ships no answer keys; expected verdicts are mine, written
   before the runs. Disputed calls are marked in the scoring notes.
-- Free tiers bound breadth. Quota stops and errors are recorded as cells in
-  the table, not hidden.
+- Free tiers bound breadth. Quota stops, plan gates and stalled onboarding are
+  recorded as cells in the table, not hidden.
